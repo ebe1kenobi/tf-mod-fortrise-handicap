@@ -258,6 +258,13 @@ namespace TFModFortRiseHandicap
 
       session.CurrentLevel.Add(newPlayer);
 
+      // L'etiquette du nom ne s'efface qu'au bout du compte a rebours que lance
+      // PlayerIndicator.OnIntroStart, et le jeu ne l'appelle qu'a l'intro de la manche :
+      // un archer recree en pleine manche gardait son nom au-dessus de la tete jusqu'a
+      // la fin. On le lance nous-memes - trois secondes, la duree longue du jeu, le
+      // temps de reperer ou l'on est reapparu.
+      newPlayer.Indicator?.OnIntroStart(true);
+
       int immunityFrames = Math.Max(0, PlayerHandicap.GetImmunitySeconds() * FramesPerSecond);
       if (immunityFrames > 0)
       {
